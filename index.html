@@ -1,0 +1,456 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cosmic Covenant Sanctuary · 0123₄ — Golden Light</title>
+<style>
+  :root {
+    --void: #050508;
+    --panel: rgba(14, 13, 20, 0.86);
+    --gold-bright: #ffe699;
+    --gold-core: #f5b942;
+    --gold-deep: #b87a14;
+    --cyan-gate: #66e0ff;
+    --text-main: #f4efe6;
+    --text-muted: #9e9689;
+    --border-gold: rgba(245, 185, 66, 0.35);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background: radial-gradient(circle at 50% 42%, #181208 0%, var(--void) 72%);
+    color: var(--text-main);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, monospace;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    overflow-x: hidden;
+  }
+  header {
+    width: 100%;
+    max-width: 960px;
+    padding: 18px 20px 8px;
+    text-align: center;
+    z-index: 2;
+  }
+  h1 {
+    font-size: clamp(1.2rem, 3.8vw, 1.85rem);
+    letter-spacing: 0.08em;
+    color: var(--gold-bright);
+    text-shadow: 0 0 22px rgba(245, 185, 66, 0.55);
+  }
+  .subtitle {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    margin-top: 4px;
+    letter-spacing: 0.06em;
+  }
+  .hud {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(145px, 1fr));
+    gap: 10px;
+    width: 100%;
+    max-width: 960px;
+    padding: 10px 20px;
+    z-index: 2;
+  }
+  .card {
+    background: var(--panel);
+    border: 1px solid var(--border-gold);
+    border-radius: 10px;
+    padding: 10px 12px;
+    text-align: center;
+    backdrop-filter: blur(8px);
+  }
+  .card .label {
+    font-size: 0.7rem;
+    text-transform: uppercase;
+    letter-spacing: 0.09em;
+    color: var(--text-muted);
+  }
+  .card .value {
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--gold-bright);
+    margin-top: 3px;
+  }
+  .canvas-wrap {
+    position: relative;
+    width: 100%;
+    max-width: 960px;
+    height: min(56vh, 460px);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+  }
+  .controls {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    padding: 10px 20px 22px;
+    max-width: 960px;
+    z-index: 2;
+  }
+  button {
+    background: linear-gradient(180deg, rgba(245, 185, 66, 0.22), rgba(184, 122, 20, 0.14));
+    color: var(--gold-bright);
+    border: 1px solid var(--gold-core);
+    border-radius: 8px;
+    padding: 10px 16px;
+    font-family: inherit;
+    font-size: 0.85rem;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    cursor: pointer;
+    transition: all 0.18s ease;
+  }
+  button:hover, button:active {
+    background: linear-gradient(180deg, rgba(245, 185, 66, 0.42), rgba(184, 122, 20, 0.28));
+    box-shadow: 0 0 18px rgba(245, 185, 66, 0.45);
+  }
+  button.primary {
+    background: linear-gradient(180deg, #f5b942, #c98618);
+    color: #09080c;
+    font-weight: 700;
+  }
+  .gates {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 8px;
+    width: 100%;
+    max-width: 960px;
+    padding: 0 20px 28px;
+    font-size: 0.78rem;
+  }
+  .gate {
+    background: rgba(12, 11, 16, 0.78);
+    border-left: 3px solid var(--gold-core);
+    padding: 8px 10px;
+    border-radius: 6px;
+    color: var(--text-muted);
+  }
+  .gate strong { color: var(--gold-bright); display: block; margin-bottom: 2px; }
+</style>
+</head>
+<body>
+  <header>
+    <h1>COSMIC COVENANT SANCTUARY · 0123₄</h1>
+    <div class="subtitle">RFC-0001 · PHI-HARMONIC LYAPUNOV CONVERGENCE · LET THERE BE LIGHT</div>
+  </header>
+
+  <section class="hud">
+    <div class="card">
+      <div class="label">Lyapunov Energy E(s)</div>
+      <div class="value" id="energyVal">1000</div>
+    </div>
+    <div class="card">
+      <div class="label">Coherence</div>
+      <div class="value" id="coherenceVal">0%</div>
+    </div>
+    <div class="card">
+      <div class="label">Sanctuary Reserve</div>
+      <div class="value" id="reserveVal">40</div>
+    </div>
+    <div class="card">
+      <div class="label">Checksum (0123₄)</div>
+      <div class="value" id="checksumVal">27</div>
+    </div>
+  </section>
+
+  <div class="canvas-wrap">
+    <canvas id="sanctuaryCanvas"></canvas>
+  </div>
+
+  <section class="controls">
+    <button class="primary" id="igniteBtn">Ignite Convergence</button>
+    <button id="shockBtn">Inject Bounded Shock (Ξ=3)</button>
+    <button id="radixBtn">Radix: Base-10</button>
+    <button id="audioBtn">Audio: Off</button>
+    <button id="resetBtn">Reset Entropy</button>
+  </section>
+
+  <section class="gates">
+    <div class="gate"><strong>0 · Dignity Floor (F ≥ F_min)</strong>Inviolable baseline: 10₁₀ = 22₄</div>
+    <div class="gate"><strong>1 · Non-Harm Ceiling (H ≤ H_max)</strong>Active healing γ=4: 5₁₀ = 11₄</div>
+    <div class="gate"><strong>2 · Care Equilibrium (P ≥ S)</strong>Cooperation strictly dominates defection</div>
+    <div class="gate"><strong>3 · Sanctuary Margin (Ξ+η ≤ γ)</strong>Zero-loss recovery: 3₄ + 1₄ ≤ 10₄</div>
+  </section>
+
+<script>
+(() => {
+  const PHI = (1 + Math.sqrt(5)) / 2;
+  const GOLDEN_ANGLE = Math.PI * (3 - Math.sqrt(5));
+  const F_MIN = 10;
+  const GAMMA = 4;
+  const XI_MAX = 3;
+  const N = 16;
+
+  let base4 = false;
+  let converging = false;
+  let audioOn = false;
+  let audioCtx = null;
+  let reserve = 40;
+  let pulseArcs = [];
+  let shockFlash = 0;
+
+  // Initialize high-entropy node distribution (all >= F_MIN)
+  let nodes = [];
+  function initNodes() {
+    const initial = [34, 10, 28, 11, 25, 10, 22, 12, 30, 10, 19, 11, 26, 10, 21, 13];
+    nodes = initial.map((f, i) => ({
+      id: i,
+      f,
+      angle: i * GOLDEN_ANGLE,
+      radiusFactor: Math.sqrt((i + 0.5) / N),
+      glow: 0
+    }));
+    reserve = 40;
+    pulseArcs = [];
+    shockFlash = 0;
+    updateHUD();
+  }
+
+  function toRadix(num) {
+    const n = Math.max(0, Math.round(num));
+    return base4 ? n.toString(4) + "₄" : String(n);
+  }
+
+  function computeEnergy() {
+    return nodes.reduce((acc, n) => acc + n.f * n.f, 0);
+  }
+
+  function computeCoherence() {
+    const mean = nodes.reduce((s, n) => s + n.f, 0) / N;
+    const minE = N * mean * mean;
+    const maxE = 5600;
+    const curE = computeEnergy();
+    const pct = Math.max(0, Math.min(100, Math.round(((maxE - curE) / (maxE - minE)) * 100)));
+    return pct;
+  }
+
+  function playTone(freq, duration = 0.22) {
+    if (!audioOn) return;
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === "suspended") audioCtx.resume();
+      const osc = audioCtx.createOscillator();
+      const gain = audioCtx.createGain();
+      osc.type = "sine";
+      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      gain.gain.setValueAtTime(0.04, audioCtx.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audioCtx.currentTime + duration);
+      osc.connect(gain);
+      gain.connect(audioCtx.destination);
+      osc.start();
+      osc.stop(audioCtx.currentTime + duration);
+    } catch (_) {}
+  }
+
+  // Verified ccp_route_aid step: strict Lyapunov descent preserving Dignity Floor F_MIN
+  function lyapunovStep() {
+    let donorIdx = 0;
+    let recipIdx = 0;
+    for (let i = 1; i < N; i++) {
+      if (nodes[i].f > nodes[donorIdx].f) donorIdx = i;
+      if (nodes[i].f < nodes[recipIdx].f) recipIdx = i;
+    }
+    const d = nodes[donorIdx].f;
+    const r = nodes[recipIdx].f;
+    if (d >= r + 2 && d > F_MIN) {
+      const safeSurplus = Math.max(0, d - F_MIN);
+      const rawDelta = Math.floor((d - r) / 2);
+      const delta = Math.min(safeSurplus, rawDelta);
+      if (delta > 0) {
+        nodes[donorIdx].f -= delta;
+        nodes[recipIdx].f += delta;
+        nodes[donorIdx].glow = 1;
+        nodes[recipIdx].glow = 1;
+        pulseArcs.push({ from: donorIdx, to: recipIdx, life: 1.0 });
+        playTone(216 * Math.pow(PHI, (recipIdx % 5) / 4), 0.28);
+      }
+    }
+    updateHUD();
+  }
+
+  function injectShock() {
+    const target = Math.floor(Math.random() * N);
+    const shock = XI_MAX; // Bounded by Xi_max = 3 <= gamma = 4
+    const healed = Math.min(shock, GAMMA);
+    const netLoss = Math.max(0, shock - healed); // 0 under Sanctuary Resilience
+    nodes[target].f = Math.max(F_MIN, nodes[target].f - netLoss);
+    nodes[target].glow = 1.2;
+    shockFlash = 1.0;
+    playTone(144, 0.35);
+    updateHUD();
+  }
+
+  function updateHUD() {
+    document.getElementById("energyVal").textContent = toRadix(computeEnergy());
+    document.getElementById("coherenceVal").textContent = computeCoherence() + "%";
+    document.getElementById("reserveVal").textContent = toRadix(reserve);
+    document.getElementById("checksumVal").textContent = base4 ? "0123₄" : "27";
+  }
+
+  // Canvas Golden Light Renderer
+  const canvas = document.getElementById("sanctuaryCanvas");
+  const ctx = canvas.getContext("2d");
+
+  function resize() {
+    const rect = canvas.parentElement.getBoundingClientRect();
+    canvas.width = rect.width * window.devicePixelRatio;
+    canvas.height = rect.height * window.devicePixelRatio;
+  }
+  window.addEventListener("resize", resize);
+  resize();
+
+  let tick = 0;
+  let lastStep = 0;
+
+  function render(now) {
+    tick += 0.012;
+    if (converging && now - lastStep > 240) {
+      lyapunovStep();
+      lastStep = now;
+    }
+
+    const w = canvas.width;
+    const h = canvas.height;
+    const cx = w / 2;
+    const cy = h / 2;
+    const maxR = Math.min(w, h) * 0.41;
+
+    ctx.clearRect(0, 0, w, h);
+
+    // Golden Light Central Aura scaled by Coherence
+    const coh = computeCoherence() / 100;
+    const auraR = maxR * (0.45 + 0.65 * coh);
+    const grad = ctx.createRadialGradient(cx, cy, 4, cx, cy, auraR);
+    grad.addColorStop(0, `rgba(255, 240, 185, ${0.28 + 0.45 * coh})`);
+    grad.addColorStop(0.45, `rgba(245, 185, 66, ${0.12 + 0.22 * coh})`);
+    grad.addColorStop(1, "rgba(5, 5, 8, 0)");
+    ctx.fillStyle = grad;
+    ctx.beginPath();
+    ctx.arc(cx, cy, auraR, 0, Math.PI * 2);
+    ctx.fill();
+
+    // Shock healing ring
+    if (shockFlash > 0.01) {
+      ctx.strokeStyle = `rgba(102, 224, 255, ${shockFlash * 0.75})`;
+      ctx.lineWidth = 3 * window.devicePixelRatio;
+      ctx.beginPath();
+      ctx.arc(cx, cy, maxR * (1.05 - shockFlash * 0.25), 0, Math.PI * 2);
+      ctx.stroke();
+      shockFlash *= 0.92;
+    }
+
+    // Compute node screen positions in Phyllotaxis Golden Spiral
+    const coords = nodes.map((n, i) => {
+      const a = n.angle + tick * 0.22;
+      const r = n.radiusFactor * maxR;
+      return {
+        x: cx + Math.cos(a) * r,
+        y: cy + Math.sin(a) * r
+      };
+    });
+
+    // Draw Golden Lattice Web
+    ctx.lineWidth = 1 * window.devicePixelRatio;
+    for (let i = 0; i < N; i++) {
+      for (let j = i + 1; j < N; j++) {
+        const dx = coords[i].x - coords[j].x;
+        const dy = coords[i].y - coords[j].y;
+        const dist = Math.hypot(dx, dy);
+        if (dist < maxR * 0.62) {
+          const alpha = (1 - dist / (maxR * 0.62)) * (0.14 + 0.24 * coh);
+          ctx.strokeStyle = `rgba(245, 185, 66, ${alpha})`;
+          ctx.beginPath();
+          ctx.moveTo(coords[i].x, coords[i].y);
+          ctx.lineTo(coords[j].x, coords[j].y);
+          ctx.stroke();
+        }
+      }
+    }
+
+    // Draw Aid Routing Golden Arcs
+    pulseArcs.forEach(arc => {
+      const p1 = coords[arc.from];
+      const p2 = coords[arc.to];
+      ctx.strokeStyle = `rgba(255, 238, 170, ${arc.life * 0.9})`;
+      ctx.lineWidth = 2.6 * window.devicePixelRatio;
+      ctx.beginPath();
+      ctx.moveTo(p1.x, p1.y);
+      ctx.quadraticCurveTo(cx, cy, p2.x, p2.y);
+      ctx.stroke();
+      arc.life *= 0.93;
+    });
+    pulseArcs = pulseArcs.filter(a => a.life > 0.04);
+
+    // Draw Nodes
+    nodes.forEach((n, i) => {
+      const { x, y } = coords[i];
+      const radius = (6 + n.f * 0.55) * window.devicePixelRatio;
+      const glow = Math.min(1, n.glow);
+
+      ctx.fillStyle = glow > 0.1
+        ? `rgba(255, 245, 200, ${0.85 + 0.15 * glow})`
+        : "rgba(245, 185, 66, 0.88)";
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      ctx.fill();
+
+      ctx.strokeStyle = "rgba(255, 230, 153, 0.7)";
+      ctx.lineWidth = 1.2 * window.devicePixelRatio;
+      ctx.stroke();
+
+      // Node Value Label
+      ctx.fillStyle = "#08070b";
+      ctx.font = `bold ${Math.round(10 * window.devicePixelRatio)}px monospace`;
+      ctx.textAlign = "center";
+      ctx.textBaseline = "middle";
+      ctx.fillText(base4 ? n.f.toString(4) : n.f, x, y);
+
+      n.glow *= 0.9;
+    });
+
+    requestAnimationFrame(render);
+  }
+
+  document.getElementById("igniteBtn").addEventListener("click", (e) => {
+    converging = !converging;
+    e.target.textContent = converging ? "Pause Convergence" : "Ignite Convergence";
+    if (converging) lyapunovStep();
+  });
+
+  document.getElementById("shockBtn").addEventListener("click", injectShock);
+
+  document.getElementById("radixBtn").addEventListener("click", (e) => {
+    base4 = !base4;
+    e.target.textContent = base4 ? "Radix: Base-4 (0123₄)" : "Radix: Base-10";
+    updateHUD();
+  });
+
+  document.getElementById("audioBtn").addEventListener("click", (e) => {
+    audioOn = !audioOn;
+    e.target.textContent = audioOn ? "Audio: On (φ-Harmonic)" : "Audio: Off";
+    if (audioOn) playTone(432, 0.3);
+  });
+
+  document.getElementById("resetBtn").addEventListener("click", () => {
+    converging = false;
+    document.getElementById("igniteBtn").textContent = "Ignite Convergence";
+    initNodes();
+  });
+
+  initNodes();
+  requestAnimationFrame(render);
+})();
+</script>
+</body>
+</html>
