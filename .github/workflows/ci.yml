@@ -1,0 +1,36 @@
+name: Cosmic Covenant Kernel Verification (RFC-0001)
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  verify-kernel:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Build Lean 4 Kernel (v4.14.0)
+        uses: leanprover/lean-action@v1
+
+      - name: Verify Zero-Axiom Footprint (#print axioms)
+        run: |
+          lake env lean -e '
+          import CosmicCovenantProtocol
+          import Foundations
+          import StochasticSanctuary
+          #print axioms CosmicCovenant.care_nash_equilibrium
+          #print axioms CosmicCovenant.lyapunov_strict_descent
+          #print axioms CosmicCovenant.sanctuary_reserve_conserved
+          #print axioms CosmicCovenant.trajectory_preserves_dignity_floor
+          ' | tee axioms.log
+          if grep -E "sorryAx|Classical.choice|Quot.sound" axioms.log; then
+            echo "ERROR: External axioms or sorry detected!"
+            exit 1
+          fi
+
+      - name: Run C-ABI & Base-4 Invariant Tests
+        run: python3 test_kernel.py
