@@ -20,8 +20,9 @@ class SanctuaryHandler(http.server.SimpleHTTPRequestHandler):
                 out = subprocess.check_output([str(BIN_PATH)], text=True)
                 self.wfile.write(out.encode("utf-8"))
             else:
+                # No kernel binary: these are canned values, so say they are not verified.
                 payload = {
-                    "verified": True,
+                    "verified": False,
                     "protocol": "RFC-0001",
                     "checksum": "0123_4",
                     "mode": "static-fallback",
@@ -39,6 +40,8 @@ class SanctuaryHandler(http.server.SimpleHTTPRequestHandler):
                 self.wfile.write(out.encode("utf-8"))
             else:
                 payload = {
+                    "verified": False,
+                    "mode": "static-fallback",
                     "radix": 4,
                     "checksum": "0123",
                     "f_min": "22",
