@@ -13,15 +13,27 @@ jobs:
       - name: Checkout repository
         uses: actions/checkout@v4
 
-      - name: Build Lean 4 Kernel (v4.14.0)
-        uses: leanprover/lean-action@v1
-
-      - name: Verify Zero-Axiom Footprint (#print axioms)
+      - name: Install Lean (version from lean-toolchain)
         shell: bash
         run: |
           set -euo pipefail
-          # Build every library, not only the default executable target.
-          lake build Foundations CosmicCovenantProtocol StochasticSanctuary ccp_node
+          curl -sSfL https://raw.githubusercontent.com/leanprover/elan/master/elan-init.sh | sh -s -- -y --default-toolchain none
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+
+      - name: Build every library and the executable
+        shell: bash
+        run: |
+          set -uo pipefail
+          # Build all targets, not only the default executable.
+          if ! lake build Foundations CosmicCovenantProtocol StochasticSanctuary ccp_node 2>&1 | tee build.log; then
+            python3 .github/annotate.py build.log error
+            exit 1
+          fi
+
+      - name: Axiom audit (#print axioms)
+        shell: bash
+        run: |
+          set -uo pipefail
           # `lean` has no -e flag, so the check lives in a scratch file.
           cat > AxiomCheck.lean <<'EOF'
           import CosmicCovenantProtocol
@@ -32,11 +44,16 @@ jobs:
           #print axioms CosmicCovenant.sanctuary_reserve_conserved
           #print axioms CosmicCovenant.trajectory_preserves_dignity_floor
           EOF
-          lake env lean AxiomCheck.lean | tee axioms.log
+          if ! lake env lean AxiomCheck.lean 2>&1 | tee axioms.log; then
+            python3 .github/annotate.py axioms.log error
+            exit 1
+          fi
+          python3 .github/annotate.py axioms.log notice
           if grep -E "sorryAx|Classical.choice|Quot.sound" axioms.log; then
-            echo "ERROR: External axioms or sorry detected!"
+            echo "::error title=axioms::External axioms or sorry detected. See the axiom notices on this run."
             exit 1
           fi
 
-      - name: Run C-ABI & Base-4 Invariant Tests
+      - name: Run CLI and Base-4 invariant tests
+        if: always()
         run: python3 test_kernel.py
