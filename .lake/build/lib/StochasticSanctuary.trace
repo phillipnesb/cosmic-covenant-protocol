@@ -1,5 +1,0 @@
-{"log":
- [{"message":
-   ".> LEAN_PATH=././.lake/build/lib LD_LIBRARY_PATH= /root/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean ././././StochasticSanctuary.lean -R ./././. -o ././.lake/build/lib/StochasticSanctuary.olean -i ././.lake/build/lib/StochasticSanctuary.ilean -c ././.lake/build/ir/StochasticSanctuary.c --json",
-   "level": "trace"}],
- "depHash": "3482930681160190870"}

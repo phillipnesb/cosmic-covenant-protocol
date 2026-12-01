@@ -1,5 +1,0 @@
-{"log":
- [{"message":
-   ".> LEAN_PATH=././.lake/build/lib LD_LIBRARY_PATH= /root/.elan/toolchains/leanprover--lean4---v4.14.0/bin/lean ././././Foundations.lean -R ./././. -o ././.lake/build/lib/Foundations.olean -i ././.lake/build/lib/Foundations.ilean -c ././.lake/build/ir/Foundations.c --json",
-   "level": "trace"}],
- "depHash": "8386553206772468344"}

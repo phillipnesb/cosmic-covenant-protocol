@@ -1,5 +1,0 @@
-{"log":
- [{"message":
-   ".> /root/.elan/toolchains/leanprover--lean4---v4.14.0/bin/leanc -o ././.lake/build/bin/ccp_node ././.lake/build/ir/Main.c.o.export ././.lake/build/ir/CosmicCovenantProtocol.c.o.export",
-   "level": "trace"}],
- "depHash": "15028150961830201391"}
