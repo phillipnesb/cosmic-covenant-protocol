@@ -31,14 +31,35 @@ def reciprocalPayoff (self other : Strategy) (B S P : Nat) : Nat :=
 
 theorem care_nash_equilibrium (B S P : Nat) (hPenalty : S ≤ P) :
     reciprocalPayoff .Defect .Care B S P ≤ reciprocalPayoff .Care .Care B S P := by
-  simp [reciprocalPayoff]; omega
+  -- `simp` closes this on its own: natural-number subtraction gives
+  -- (B + S) - P ≤ B + S for every P, so `hPenalty` is not actually needed.
+  simp [reciprocalPayoff]
+
+/-- The strict form: with something at stake and any positive penalty,
+    defecting against a cooperator pays strictly less than cooperating. -/
+theorem care_strictly_better (B S P : Nat) (hStake : 0 < B + S) (hPenalty : 0 < P) :
+    reciprocalPayoff .Defect .Care B S P < reciprocalPayoff .Care .Care B S P := by
+  simp only [reciprocalPayoff]; omega
 
 def pairEnergy (a b : Nat) : Nat := a * a + b * b
 
 theorem lyapunov_strict_descent (a b : Nat) (hGap : b + 2 ≤ a) :
     let delta := (a - b) / 2
     pairEnergy (a - delta) (b + delta) < pairEnergy a b := by
-  dsimp [pairEnergy]; omega
+  dsimp only [pairEnergy]
+  -- `omega` is linear, so it cannot see through the squares. Rewrite
+  -- a = b + d + d + k, expand the products, then let it finish.
+  have h1 : 1 ≤ (a - b) / 2 := by omega
+  have h2 : (a - b) / 2 + (a - b) / 2 ≤ a - b := by omega
+  generalize (a - b) / 2 = d at *
+  obtain ⟨k, hk⟩ : ∃ k, a = b + d + d + k := ⟨a - (b + d + d), by omega⟩
+  subst hk
+  have e : b + d + d + k - d = b + d + k := by omega
+  rw [e]
+  have hdd : 0 < d * d := Nat.mul_pos h1 h1
+  clear h2 hGap e h1
+  simp only [Nat.add_mul, Nat.mul_add, Nat.mul_comm]
+  omega
 
 def multiEpochReserve (initialReserve replenish epochDrain epochs : Nat) : Nat :=
   (initialReserve + epochs * replenish) - epochs * epochDrain
