@@ -1,7 +1,8 @@
+import CosmicCovenantProtocol
+
 /-!
   # STOCHASTIC SANCTUARY — MULTI-EPOCH SHOCK RESILIENCE
 -/
-import CosmicCovenantProtocol
 
 namespace CosmicCovenant
 

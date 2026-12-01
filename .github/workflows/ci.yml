@@ -17,8 +17,13 @@ jobs:
         uses: leanprover/lean-action@v1
 
       - name: Verify Zero-Axiom Footprint (#print axioms)
+        shell: bash
         run: |
-          lake env lean -e '
+          set -euo pipefail
+          # Build every library, not only the default executable target.
+          lake build Foundations CosmicCovenantProtocol StochasticSanctuary ccp_node
+          # `lean` has no -e flag, so the check lives in a scratch file.
+          cat > AxiomCheck.lean <<'EOF'
           import CosmicCovenantProtocol
           import Foundations
           import StochasticSanctuary
@@ -26,7 +31,8 @@ jobs:
           #print axioms CosmicCovenant.lyapunov_strict_descent
           #print axioms CosmicCovenant.sanctuary_reserve_conserved
           #print axioms CosmicCovenant.trajectory_preserves_dignity_floor
-          ' | tee axioms.log
+          EOF
+          lake env lean AxiomCheck.lean | tee axioms.log
           if grep -E "sorryAx|Classical.choice|Quot.sound" axioms.log; then
             echo "ERROR: External axioms or sorry detected!"
             exit 1

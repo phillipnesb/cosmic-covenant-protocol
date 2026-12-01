@@ -10,6 +10,9 @@ lean_lib «Foundations» where
 lean_lib «CosmicCovenantProtocol» where
   roots := #[`CosmicCovenantProtocol]
 
+lean_lib «StochasticSanctuary» where
+  roots := #[`StochasticSanctuary]
+
 @[default_target]
 lean_exe «ccp_node» where
   root := `Main
